@@ -130,7 +130,7 @@ Each fold fits its own vocabulary using only its fitting reviews. Selection uses
 balanced accuracy on the combined held-out predictions from `train.csv`.
 The final fit uses all 240 training reviews after settings are selected.
 
-To run the training branch before the Stage 1 deadline:
+To run the training branch:
 
 ```powershell
 $env:TRAIN_STAGE1 = "1"
@@ -145,15 +145,3 @@ Jupyter session and clear the variable before launching a new session:
 Remove-Item Env:TRAIN_STAGE1 -ErrorAction SilentlyContinue
 .\.venv\Scripts\python.exe -m notebook stage1_notebook.ipynb
 ```
-
-## Stage 2
-
-When `hidden_test.csv` is available, use the unchanged Stage 1 checkpoint:
-
-```powershell
-.\.venv\Scripts\python.exe -m model_checkpoint.model hidden_test.csv hidden_test_predictions.csv
-```
-
-Stage 2 is inference and evaluation only. Keep the saved weights, vocabulary,
-and threshold unchanged. Put hidden test metrics and discussion in
-`stage2_notebook.ipynb` without modifying the Stage 1 notebook or checkpoint.
