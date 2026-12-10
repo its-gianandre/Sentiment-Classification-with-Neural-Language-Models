@@ -1,0 +1,9 @@
+# Model training, saved-model inference, and notebook results
+numpy==2.3.4
+pandas==3.0.3
+matplotlib==3.11.1
+torch==2.15.0
+
+# Notebook interface and Python kernel
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0
