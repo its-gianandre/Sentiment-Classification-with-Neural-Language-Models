@@ -3,7 +3,8 @@
 Assignment 2 for AI/ML in Cybersecurity at George Mason University.
 
 This project classifies movie reviews as negative (`0`) or positive (`1`)
-using learned word embeddings and a small neural network. 
+using learned word embeddings and a small neural network. Stage 1 develops and saves
+the classifier. Stage 2 evaluates that unchanged model on the released hidden test set.
 
 ## Project files
 
@@ -11,10 +12,14 @@ using learned word embeddings and a small neural network.
 | --- | --- |
 | `train.csv` | 240 training reviews: 60 negative and 180 positive. |
 | `public_test.csv` | 400 evaluation reviews: 200 negative and 200 positive. |
+| `hidden_test.csv` | 600 hidden evaluation reviews: 300 negative and 300 positive. |
 | `model_checkpoint/model.py` | Text preprocessing, model architecture, checkpoint loading, and prediction command. |
 | `model_checkpoint/model.pt` | Saved weights, vocabulary, decision threshold, and training metadata. |
 | `public_test_predictions.csv` | Public predictions with exactly `id,predicted_label`. |
 | `stage1_notebook.ipynb` | Embedding model training code, saved validation results, public evaluation, and reflection. |
+| `stage2_notebook.ipynb` | Hidden test accuracy, confusion matrix, public comparison, reflection, and AI-use disclosure. |
+| `hidden_test_predictions.csv` | Hidden predictions with exactly `id,predicted_label`, in the input row order. |
+| `hidden_test_evaluation.md` | Stage 2 results, interpretation, reproduction commands, and checkpoint fingerprints. |
 | `requirements.txt` | Python dependencies. |
 | `assignment2_instructions.md` | Assignment requirements and submission rules. |
 
@@ -130,7 +135,8 @@ Each fold fits its own vocabulary using only its fitting reviews. Selection uses
 balanced accuracy on the combined held-out predictions from `train.csv`.
 The final fit uses all 240 training reviews after settings are selected.
 
-To run the training branch:
+The training branch is for Stage 1 development before the deadline. Do not run it
+for Stage 2, since it overwrites the submitted checkpoint. To run it before that deadline:
 
 ```powershell
 $env:TRAIN_STAGE1 = "1"
@@ -145,3 +151,57 @@ Jupyter session and clear the variable before launching a new session:
 Remove-Item Env:TRAIN_STAGE1 -ErrorAction SilentlyContinue
 .\.venv\Scripts\python.exe -m notebook stage1_notebook.ipynb
 ```
+
+## Stage 2: Hidden Test Evaluation
+
+Stage 2 uses the exact Stage 1 checkpoint, vocabulary, and **0.90** positive-class
+threshold. Only review text is passed to the classifier. Hidden labels are used for
+scoring after predictions are generated. No retraining, fine-tuning, vocabulary
+fitting, or threshold adjustment is performed.
+
+The hidden set contains 600 reviews and has no overlap with the training or public
+sets by ID or exact review text. The unchanged model produces these results:
+
+| Metric | Public test | Hidden test | Hidden minus public |
+| --- | --- | --- | --- |
+| Correct reviews | 296/400 | 451/600 | Different set sizes |
+| Accuracy | 74.00% | 75.17% | +1.17 percentage points |
+| Balanced accuracy | 74.00% | 75.17% | +1.17 percentage points |
+| Negative recall | 85.00% | 80.33% | -4.67 percentage points |
+| Positive recall | 63.00% | 70.00% | +7.00 percentage points |
+
+Hidden confusion matrix, with actual labels as rows and predicted labels as columns:
+
+| Actual sentiment | Predicted negative | Predicted positive |
+| --- | --- | --- |
+| Negative | 241 | 59 |
+| Positive | 90 | 210 |
+
+The hidden accuracy is slightly higher, while positive reviews remain the harder
+class. The two test sets contain different reviews; these results do not represent
+a change or improvement to the model.
+
+### Run the Stage 2 notebook
+
+From the repository folder, using the existing Stage 1 environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m notebook stage2_notebook.ipynb
+```
+
+Run all cells in order. The notebook checks the Stage 1 file fingerprints, generates
+the hidden predictions, reports accuracy and class metrics, plots the confusion
+matrix, and compares the results with the public set. It also verifies that public
+predictions match the Stage 1 prediction file and that the protected files remain unchanged.
+No additional packages are required.
+
+To generate only the hidden prediction CSV:
+
+```powershell
+.\.venv\Scripts\python.exe -m model_checkpoint.model hidden_test.csv hidden_test_predictions.csv
+```
+
+Both routes produce the same 600 predictions. The output has exactly the columns
+`id,predicted_label`, labels restricted to `0` and `1`, and the original input row order.
+The Stage 1 notebook and files in `model_checkpoint/` must remain unchanged after
+the Stage 1 deadline.
