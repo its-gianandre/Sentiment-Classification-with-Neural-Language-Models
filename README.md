@@ -1,6 +1,8 @@
 # Sentiment Classification with Neural Language Models
 
-Assignment 2 for AI/ML in Cybersecurity at George Mason University.
+Assignment 2 for AI/ML in Cybersecurity at George Mason University. 
+
+Gian Fernandez
 
 This project classifies movie reviews as negative (`0`) or positive (`1`)
 using learned word embeddings and a small neural network. Stage 1 develops and saves
