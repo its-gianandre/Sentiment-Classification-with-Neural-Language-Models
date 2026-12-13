@@ -8,6 +8,15 @@ This project classifies movie reviews as negative (`0`) or positive (`1`)
 using learned word embeddings and a small neural network. Stage 1 develops and saves
 the classifier. Stage 2 evaluates that unchanged model on the released hidden test set.
 
+## Directory
+
+| Location | Contents |
+| --- | --- |
+| [`csv files/`](csv%20files/) | Training and test datasets, plus public and hidden prediction CSVs. |
+| [`jupyter notebooks/`](jupyter%20notebooks/) | [Stage 1 notebook](jupyter%20notebooks/stage1_notebook.ipynb) and [Stage 2 notebook](jupyter%20notebooks/stage2_notebook.ipynb). |
+| [`model_checkpoint/`](model_checkpoint/) | [Model code](model_checkpoint/model.py) and [saved checkpoint](model_checkpoint/model.pt). |
+| Repository root | This README, [dependencies](requirements.txt), and [assignment instructions](assignment2_instructions.md). |
+
 ## Project files
 
 | File | Purpose |
@@ -21,7 +30,6 @@ the classifier. Stage 2 evaluates that unchanged model on the released hidden te
 | `stage1_notebook.ipynb` | Embedding model training code, saved validation results, public evaluation, and reflection. |
 | `stage2_notebook.ipynb` | Hidden test accuracy, confusion matrix, public comparison, reflection, and AI-use disclosure. |
 | `hidden_test_predictions.csv` | Hidden predictions with exactly `id,predicted_label`, in the input row order. |
-| `hidden_test_evaluation.md` | Stage 2 results, interpretation, reproduction commands, and checkpoint fingerprints. |
 | `requirements.txt` | Python dependencies. |
 | `assignment2_instructions.md` | Assignment requirements and submission rules. |
 
